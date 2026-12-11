@@ -64,9 +64,10 @@ export function joinApplyUrl(langCode: string | null, search = ""): string {
   return `${JOIN_APPLY_ORIGIN}/${q ? `?${q}` : ""}`;
 }
 
-/** Join target for a slideshow landing/apply pathname on this site, or null when it is not one. */
+/** Join target for the root home or a slideshow landing/apply pathname, otherwise null. */
 export function joinRedirectFor(pathname: string, search: string): string | null {
   const p = pathname.replace(/\/+$/, "");
+  if (p === "") return joinApplyUrl(null, search);
   if (p === "/creators/slideshow" || p === "/creators/slideshow/apply") return joinApplyUrl(null, search);
   if (p === "/fr/creators/slideshow" || p === "/fr/creators/slideshow/apply") return joinApplyUrl("fr", search);
   const hit = slideshowPageFromPath(p);
