@@ -68,6 +68,8 @@ export function joinApplyUrl(langCode: string | null, search = ""): string {
 export function joinRedirectFor(pathname: string, search: string): string | null {
   const p = pathname.replace(/\/+$/, "");
   if (p === "") return joinApplyUrl(null, search);
+  const homeLanguage = findSlideshowLanguage(p.slice(1));
+  if (homeLanguage) return joinApplyUrl(homeLanguage.code, search);
   if (p === "/creators/slideshow" || p === "/creators/slideshow/apply") return joinApplyUrl(null, search);
   if (p === "/fr/creators/slideshow" || p === "/fr/creators/slideshow/apply") return joinApplyUrl("fr", search);
   const hit = slideshowPageFromPath(p);

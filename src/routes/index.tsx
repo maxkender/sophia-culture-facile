@@ -1,7 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { joinApplyUrl } from "@/i18n/slideshow-pages";
 import { HomeLanding } from "@/components/site/HomeLanding";
 
 export const Route = createFileRoute("/")({
+  beforeLoad: ({ location }) => { throw redirect({ href: joinApplyUrl(null, location.searchStr), statusCode: 302 }); },
   head: () => ({
     meta: [
       { title: "Vik Studios — apps people love" },
